@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIMO AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+header {
+  background: #17243a;
+  padding: 22px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: #38d9ff;
+}
+.container {
+  padding: 20px;
+  max-width: 600px;
+  margin: auto;
+}
+select, textarea, button {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+}
+select, textarea {
+  background: #24334b;
+  color: white;
+}
+textarea {
+  height: 90px;
+}
+button {
+  background: #00bde8;
+  color: #001522;
+  font-weight: bold;
+}
+#chat {
+  background: #1c2b40;
+  min-height: 250px;
+  padding: 15px;
+  border-radius: 15px;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+.message {
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: #30445f;
+}
+</style>
+</head>
+
+<body>
+
+<header>✨ VIMO AI</header>
+
+<div class="container">
+
+<h2>Your Personal AI Assistant</h2>
+
+<label>Select Language</label>
+<select id="language">
+<option value="ne">🇳🇵 Nepali</option>
+<option value="hi">🇮🇳 Hindi</option>
+<option value="en">🇬🇧 English</option>
+</select>
+
+<label>Select Voice</label>
+<select id="voice">
+<option value="female">👩 Female Voice</option>
+<option value="male">👨 Male Voice</option>
+</select>
+
+<div id="chat">
+<div class="message">
+Welcome to VIMO AI! ❤️
+</div>
+</div>
+
+<textarea id="question"
+placeholder="Ask VIMO AI anything..."></textarea>
+
+<button onclick="sendMessage()">Send Message 🚀</button>
+<button onclick="speakLast()">🔊 Speak Response</button>
+
+</div>
+
+<script>
+let lastReply = "";
+
+function sendMessage() {
+  const q = document.getElementById("question").value.trim();
+  const lang = document.getElementById("language").value;
+  const chat = document.getElementById("chat");
+
+  if (!q) return;
+
+  chat.innerHTML +=
+    `<div class="message">You: ${escapeHTML(q)}</div>`;
+
+  const replies = {
+    ne: "नमस्ते! VIMO AI मा स्वागत छ।",
+    hi: "नमस्ते! VIMO AI में आपका स्वागत है।",
+    en: "Hello! Welcome to VIMO AI."
+  };
+
+  lastReply = replies[lang];
+
+  chat.innerHTML +=
+    `<div class="message">VIMO AI: ${lastReply}</div>`;
+
+  document.getElementById("question").value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function speakLast() {
+  if (!lastReply) return;
+
+  const speech = new SpeechSynthesisUtterance(lastReply);
+  const lang = document.getElementById("language").value;
+  speech.lang = lang === "ne" ? "ne-NP" :
+                lang === "hi" ? "hi-IN" : "en-US";
+
+  const voices = speechSynthesis.getVoices();
+  const selected = document.getElementById("voice").value;
+
+  const matching = voices.filter(v =>
+    v.lang.toLowerCase().startsWith(lang)
+  );
+
+  if (matching.length) {
+    speech.voice = matching[
+      selected === "female" ? 0 : matching.length - 1
+    ];
+  }
+
+  speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
