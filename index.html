@@ -6,161 +6,238 @@
 <title>VIMO AI</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
 }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
+header{
+ background:#17243a;
+ padding:22px;
+ text-align:center;
+ font-size:27px;
+ font-weight:bold;
+ color:#42e878;
 }
-header {
-  background: #17243a;
-  padding: 22px;
-  text-align: center;
-  font-size: 28px;
-  font-weight: bold;
-  color: #38d9ff;
+.container{padding:20px}
+h2{text-align:center}
+label{
+ display:block;
+ margin-top:20px;
+ margin-bottom:8px;
 }
-.container {
-  padding: 20px;
-  max-width: 600px;
-  margin: auto;
+select,textarea{
+ width:100%;
+ padding:14px;
+ border-radius:10px;
+ border:1px solid #526078;
+ background:#24334b;
+ color:white;
+ font-size:16px;
 }
-select, textarea, button {
-  width: 100%;
-  padding: 14px;
-  margin: 9px 0;
-  border-radius: 12px;
-  border: none;
-  font-size: 16px;
+textarea{
+ height:190px;
+ resize:vertical;
 }
-select, textarea {
-  background: #24334b;
-  color: white;
+button{
+ padding:13px;
+ border:0;
+ border-radius:9px;
+ margin:5px 2px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
 }
-textarea {
-  height: 90px;
+.green{background:#20c968;color:white}
+.blue{background:#3182ce;color:white}
+.red{background:#e34b4b;color:white}
+.buttons{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ margin-top:18px;
 }
-button {
-  background: #00bde8;
-  color: #001522;
-  font-weight: bold;
+button:active{opacity:.7}
+.info{
+ text-align:center;
+ color:#aebbd0;
+ margin-top:20px;
+ font-size:13px;
 }
-#chat {
-  background: #1c2b40;
-  min-height: 250px;
-  padding: 15px;
-  border-radius: 15px;
-  margin-top: 15px;
-  overflow-wrap: anywhere;
-}
-.message {
-  padding: 12px;
-  margin: 8px 0;
-  border-radius: 10px;
-  background: #30445f;
+footer{
+ text-align:center;
+ padding:20px;
+ color:#8d9bb0;
 }
 </style>
 </head>
 
 <body>
 
-<header>✨ VIMO AI</header>
+<header>🎙️ VIMO AI</header>
 
 <div class="container">
 
-<h2>Your Personal AI Assistant</h2>
+<h2>Text To Speech</h2>
 
-<label>Select Language</label>
-<select id="language">
-<option value="ne">🇳🇵 Nepali</option>
-<option value="hi">🇮🇳 Hindi</option>
-<option value="en">🇬🇧 English</option>
+<label>Select Language / भाषा छान्नुहोस्</label>
+<select id="language" onchange="loadVoices()">
+<option value="ne-NP">🇳🇵 Nepali</option>
+<option value="hi-IN">🇮🇳 Hindi</option>
+<option value="en-US">🇬🇧 English</option>
 </select>
 
-<label>Select Voice</label>
-<select id="voice">
+<label>Select Voice Gender</label>
+<select id="gender" onchange="loadVoices()">
 <option value="female">👩 Female Voice</option>
 <option value="male">👨 Male Voice</option>
 </select>
 
-<div id="chat">
-<div class="message">
-Welcome to VIMO AI! ❤️
-</div>
+<label>Select Voice</label>
+<select id="voice"></select>
+
+<label>Enter Your Text</label>
+<textarea id="text" placeholder="यहाँ आफ्नो Text लेख्नुहोस्..."></textarea>
+
+<div id="count" class="info">0 characters</div>
+
+<div class="buttons">
+<button class="green" onclick="speakText()">▶ Speak</button>
+<button class="blue" onclick="pauseText()">⏸ Pause</button>
+<button class="green" onclick="resumeText()">▶ Resume</button>
+<button class="red" onclick="stopText()">⏹ Stop</button>
+<button class="blue" onclick="clearText()">🗑 Clear</button>
 </div>
 
-<textarea id="question"
-placeholder="Ask VIMO AI anything..."></textarea>
-
-<button onclick="sendMessage()">Send Message 🚀</button>
-<button onclick="speakLast()">🔊 Speak Response</button>
+<div class="info" id="status">
+VIMO AI Ready ❤️
+</div>
 
 </div>
+
+<footer>Made with ❤️ VIMO AI</footer>
 
 <script>
-let lastReply = "";
+const synth = window.speechSynthesis;
+let availableVoices = [];
 
-function sendMessage() {
-  const q = document.getElementById("question").value.trim();
-  const lang = document.getElementById("language").value;
-  const chat = document.getElementById("chat");
+function loadVoices(){
+ availableVoices = synth.getVoices();
 
-  if (!q) return;
+ const lang = document.getElementById("language").value;
+ const gender = document.getElementById("gender").value;
+ const select = document.getElementById("voice");
 
-  chat.innerHTML +=
-    `<div class="message">You: ${escapeHTML(q)}</div>`;
+ select.innerHTML = "";
 
-  const replies = {
-    ne: "नमस्ते! VIMO AI मा स्वागत छ।",
-    hi: "नमस्ते! VIMO AI में आपका स्वागत है।",
-    en: "Hello! Welcome to VIMO AI."
-  };
+ let matching = availableVoices.filter(v =>
+ v.lang.toLowerCase().startsWith(lang.substring(0,2).toLowerCase())
+ );
 
-  lastReply = replies[lang];
+ let genderVoices = matching.filter(v => {
+  const name = v.name.toLowerCase();
+  if(gender === "female")
+   return /female|woman|zira|samantha|karen|susan|google हिन्दी|heera/.test(name);
+  return /male|man|david|mark|daniel|alex|ravi/.test(name);
+ });
 
-  chat.innerHTML +=
-    `<div class="message">VIMO AI: ${lastReply}</div>`;
+ let choices = genderVoices.length ? genderVoices : matching;
 
-  document.getElementById("question").value = "";
-  chat.scrollTop = chat.scrollHeight;
+ choices.forEach(v => {
+  const option = document.createElement("option");
+  option.value = availableVoices.indexOf(v);
+  option.textContent = v.name + " (" + v.lang + ")";
+  select.appendChild(option);
+ });
+
+ if(!choices.length){
+  const option = document.createElement("option");
+  option.textContent = "No voice available for this language";
+  select.appendChild(option);
+ }
+
 }
 
-function escapeHTML(text) {
-  return text.replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
+if(synth.onvoiceschanged !== undefined){
+ synth.onvoiceschanged = loadVoices;
 }
+loadVoices();
+setTimeout(loadVoices,1000);
 
-function speakLast() {
-  if (!lastReply) return;
+function speakText(){
+ stopText();
 
-  const speech = new SpeechSynthesisUtterance(lastReply);
-  const lang = document.getElementById("language").value;
-  speech.lang = lang === "ne" ? "ne-NP" :
-                lang === "hi" ? "hi-IN" : "en-US";
+ const text = document.getElementById("text").value.trim();
+ if(!text){
+  document.getElementById("status").textContent="Please enter text!";
+  return;
+ }
 
-  const voices = speechSynthesis.getVoices();
-  const selected = document.getElementById("voice").value;
+ const lang = document.getElementById("language").value;
+ const selected = document.getElementById("voice").value;
 
-  const matching = voices.filter(v =>
-    v.lang.toLowerCase().startsWith(lang)
-  );
+ // Split long text into smaller speech sections.
+ const chunks = text.match(/[\s\S]{1,180}?(?:\s|$)/g) || [text];
 
-  if (matching.length) {
-    speech.voice = matching[
-      selected === "female" ? 0 : matching.length - 1
-    ];
+ let index = 0;
+
+ function next(){
+  if(index >= chunks.length){
+   document.getElementById("status").textContent="Finished ❤️";
+   return;
   }
 
-  speechSynthesis.speak(speech);
+  const speech = new SpeechSynthesisUtterance(chunks[index]);
+  speech.lang = lang;
+  speech.rate = 1;
+  speech.pitch = 1;
+
+  const voice = availableVoices[Number(selected)];
+  if(voice) speech.voice = voice;
+
+  speech.onend = () => {
+   index++;
+   next();
+  };
+
+  speech.onerror = () => {
+   document.getElementById("status").textContent="Voice error. Try another voice.";
+  };
+
+  synth.speak(speech);
+ }
+
+ document.getElementById("status").textContent="Speaking...";
+ next();
 }
+
+function pauseText(){
+ if(synth.speaking) synth.pause();
+}
+
+function resumeText(){
+ if(synth.paused) synth.resume();
+}
+
+function stopText(){
+ synth.cancel();
+}
+
+function clearText(){
+ stopText();
+ document.getElementById("text").value="";
+ updateCount();
+ document.getElementById("status").textContent="Text cleared";
+}
+
+function updateCount(){
+ const n=document.getElementById("text").value.length;
+ document.getElementById("count").textContent=n+" characters";
+}
+
+document.getElementById("text").addEventListener("input",updateCount);
 </script>
 
 </body>
