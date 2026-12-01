@@ -4,83 +4,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIMO AI - Create Anything With AI</title>
+<title>VIMO AI PRO - Create Anything With AI</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
 font-family:Arial,sans-serif;
-background:#080014;color:white;
+background:#080014;
+color:white;
 }
 header{
-padding:22px 16px;text-align:center;
-background:#120024;border-bottom:1px solid #8b20ff;
+padding:22px 16px;
+text-align:center;
+background:#120024;
+border-bottom:1px solid #8b20ff;
 }
-.logo{font-size:34px;font-weight:bold;color:#d58aff}
+.logo{
+font-size:34px;
+font-weight:bold;
+color:#d58aff;
+}
 .logo span{color:white}
 .hero{
-text-align:center;padding:55px 20px 35px;
+text-align:center;
+padding:55px 20px 35px;
 background:radial-gradient(circle at top,#5000a0,#100020 65%,#080014);
 }
-.hero h1{font-size:36px;margin-bottom:15px}
+.hero h1{
+font-size:36px;
+margin-bottom:15px;
+}
 .hero h1 span{color:#d45bff}
-.hero p{color:#ddd;font-size:16px;line-height:1.6}
+.hero p{
+color:#ddd;
+font-size:16px;
+line-height:1.6;
+}
 .tag{
-display:inline-block;color:#e7baff;
-border:1px solid #a12bff;border-radius:30px;
-padding:9px 16px;margin-bottom:20px;
+display:inline-block;
+color:#e7baff;
+border:1px solid #a12bff;
+border-radius:30px;
+padding:9px 16px;
+margin-bottom:20px;
 }
 .btn{
-display:block;width:100%;max-width:340px;
-margin:18px auto;padding:16px;
-border:0;border-radius:35px;
+display:block;
+width:100%;
+max-width:340px;
+margin:22px auto;
+padding:16px;
+border:0;
+border-radius:35px;
 background:linear-gradient(90deg,#6500ff,#d000ff);
-color:white;font-size:17px;font-weight:bold;
+color:white;
+font-size:17px;
+font-weight:bold;
 text-decoration:none;
 }
-.section{padding:30px 16px;text-align:center}
-.section h2{font-size:25px;margin-bottom:22px}
-.features{
-display:grid;grid-template-columns:repeat(2,1fr);
-gap:14px;max-width:600px;margin:auto;
-}
-.feature{
-background:#18052c;border:1px solid #7623ad;
-border-radius:17px;padding:22px 10px;
-}
-.feature .emoji{font-size:35px}
-.feature h3{font-size:16px;margin-top:12px}
-.feature p{font-size:12px;color:#c9b8d9;margin-top:8px}
-.founder{
-margin:10px 16px 35px;padding:28px 18px;
-border:1px solid #9b36e9;border-radius:20px;
-background:linear-gradient(145deg,#21003d,#10001d);
+.section{
+padding:35px 16px;
 text-align:center;
 }
-.avatar{
-width:105px;height:105px;margin:0 auto 15px;
-border-radius:50%;border:3px solid #d35aff;
-background:linear-gradient(135deg,#7a00ff,#e000ff);
-display:flex;align-items:center;justify-content:center;
-font-size:40px;
+.section h2{
+font-size:25px;
+margin-bottom:22px;
 }
-.founder h2{color:#d98aff;margin-bottom:9px}
-.founder p{color:#ddd;line-height:1.7}
+.features{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+max-width:600px;
+margin:auto;
+}
+.feature{
+background:#18052c;
+border:1px solid #7623ad;
+border-radius:17px;
+padding:22px 10px;
+transition:.3s;
+}
+.feature:hover{
+transform:translateY(-5px);
+border-color:#d000ff;
+}
+.feature .emoji{font-size:35px}
+.feature h3{
+font-size:16px;
+margin-top:12px;
+}
+.feature p{
+font-size:12px;
+color:#c9b8d9;
+margin-top:8px;
+}
 footer{
-text-align:center;padding:25px 12px;
-color:#bda4d2;font-size:13px;
+text-align:center;
+padding:25px 12px;
+color:#bda4d2;
+font-size:13px;
 border-top:1px solid #48205d;
+line-height:2;
+}
+@media(max-width:350px){
+.features{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">VIMO <span>AI</span></div>
+<div class="logo">VIMO <span>AI PRO</span></div>
 <p>Create Anything With AI</p>
 </header>
 
 <section class="hero">
-<div class="tag">✦ Welcome to VIMO AI</div>
+<div class="tag">✦ Welcome to VIMO AI PRO</div>
 <h1>Create Anything<br>With <span>AI</span></h1>
 <p>Turn your ideas into amazing videos, images, music and voice experiences.</p>
 <a class="btn" href="#tools">Explore AI Tools ✨</a>
@@ -88,51 +127,52 @@ border-top:1px solid #48205d;
 
 <section class="section" id="tools">
 <h2>🚀 AI Creation Studio</h2>
+
 <div class="features">
+
 <div class="feature">
 <div class="emoji">🎬</div>
 <h3>Text to Video</h3>
 <p>Turn text ideas into videos</p>
 </div>
+
 <div class="feature">
 <div class="emoji">🖼️</div>
 <h3>Photo to Video</h3>
 <p>Bring your photos to life</p>
 </div>
+
 <div class="feature">
 <div class="emoji">🎙️</div>
 <h3>AI Voice</h3>
 <p>Explore AI voice creation</p>
 </div>
+
 <div class="feature">
 <div class="emoji">🎵</div>
 <h3>AI Song</h3>
 <p>Create music with AI</p>
 </div>
+
 <div class="feature">
 <div class="emoji">✂️</div>
 <h3>Video Editor</h3>
 <p>Edit your creative videos</p>
 </div>
+
 <div class="feature">
 <div class="emoji">✨</div>
 <h3>AI Creativity</h3>
 <p>Discover new possibilities</p>
 </div>
+
 </div>
 </section>
 
-<section class="founder">
-<div class="avatar">👨‍💻</div>
-<h2>MANISH THAQURI</h2>
-<p>Founder & Creator of VIMO AI</p>
-<p>Building a creative future with Artificial Intelligence.</p>
-</section>
-
 <footer>
-<p>VIMO AI © 2026</p>
+<p>VIMO AI PRO © 2026</p>
 <p>Create Anything With AI</p>
-<p>Privacy Policy | Terms | Help</p>
+<p>Made with ❤️ for Creators</p>
 </footer>
 
 </body>
