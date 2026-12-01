@@ -1,3 +1,67 @@
+
+<section id="cartoon-studio" style="background:#100020;color:white;padding:25px;text-align:center">
+  <h2>🎨 VIMO AI PRO Cartoon Studio</h2>
+  <p>Create your own 2D and 3D cartoons!</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0">
+    <button onclick="selectCartoon('2d')">🖍️ 2D Cartoon</button>
+    <button onclick="selectCartoon('3d')">🧊 3D Cartoon</button>
+  </div>
+
+  <input id="story" placeholder="Write your cartoon story..."
+    style="width:100%;padding:14px;margin:10px 0">
+
+  <select id="character" style="width:100%;padding:14px;margin:10px 0">
+    <option>Cartoon Boy</option>
+    <option>Cartoon Girl</option>
+    <option>Robot</option>
+    <option>Animal</option>
+  </select>
+
+  <select id="language" style="width:100%;padding:14px;margin:10px 0">
+    <option>Nepali</option>
+    <option>Hindi</option>
+    <option>English</option>
+  </select>
+
+  <button onclick="createCartoon()"
+    style="padding:15px;background:#a000ff;color:white;border:0;border-radius:12px;width:100%">
+    ✨ Create Cartoon
+  </button>
+
+  <p id="result" style="margin-top:20px;color:#d8aaff"></p>
+</section>
+
+<script>
+let cartoonType = "2d";
+
+function selectCartoon(type) {
+  cartoonType = type;
+  document.getElementById("result").innerText =
+    type.toUpperCase() + " Cartoon selected!";
+}
+
+function createCartoon() {
+  const story = document.getElementById("story").value;
+  const character = document.getElementById("character").value;
+  const language = document.getElementById("language").value;
+
+  if (!story.trim()) {
+    alert("Please write your cartoon story!");
+    return;
+  }
+
+  const prompt =
+    "Create a " + cartoonType +
+    " cartoon animation. Character: " + character +
+    ". Story: " + story +
+    ". Language: " + language;
+
+  document.getElementById("result").innerText =
+    "Your " + cartoonType.toUpperCase() +
+    " cartoon prompt is ready: " + prompt;
+}
+</script>
 <!DOCTYPE html>
 <html lang="en">
 <head>
