@@ -1,244 +1,139 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIMO AI</title>
-
+<title>VIMO AI - Create Anything With AI</title>
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#101827;
- color:white;
+font-family:Arial,sans-serif;
+background:#080014;color:white;
 }
 header{
- background:#17243a;
- padding:22px;
- text-align:center;
- font-size:27px;
- font-weight:bold;
- color:#42e878;
+padding:22px 16px;text-align:center;
+background:#120024;border-bottom:1px solid #8b20ff;
 }
-.container{padding:20px}
-h2{text-align:center}
-label{
- display:block;
- margin-top:20px;
- margin-bottom:8px;
+.logo{font-size:34px;font-weight:bold;color:#d58aff}
+.logo span{color:white}
+.hero{
+text-align:center;padding:55px 20px 35px;
+background:radial-gradient(circle at top,#5000a0,#100020 65%,#080014);
 }
-select,textarea{
- width:100%;
- padding:14px;
- border-radius:10px;
- border:1px solid #526078;
- background:#24334b;
- color:white;
- font-size:16px;
+.hero h1{font-size:36px;margin-bottom:15px}
+.hero h1 span{color:#d45bff}
+.hero p{color:#ddd;font-size:16px;line-height:1.6}
+.tag{
+display:inline-block;color:#e7baff;
+border:1px solid #a12bff;border-radius:30px;
+padding:9px 16px;margin-bottom:20px;
 }
-textarea{
- height:190px;
- resize:vertical;
+.btn{
+display:block;width:100%;max-width:340px;
+margin:18px auto;padding:16px;
+border:0;border-radius:35px;
+background:linear-gradient(90deg,#6500ff,#d000ff);
+color:white;font-size:17px;font-weight:bold;
+text-decoration:none;
 }
-button{
- padding:13px;
- border:0;
- border-radius:9px;
- margin:5px 2px;
- font-size:15px;
- font-weight:bold;
- cursor:pointer;
+.section{padding:30px 16px;text-align:center}
+.section h2{font-size:25px;margin-bottom:22px}
+.features{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:14px;max-width:600px;margin:auto;
 }
-.green{background:#20c968;color:white}
-.blue{background:#3182ce;color:white}
-.red{background:#e34b4b;color:white}
-.buttons{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- margin-top:18px;
+.feature{
+background:#18052c;border:1px solid #7623ad;
+border-radius:17px;padding:22px 10px;
 }
-button:active{opacity:.7}
-.info{
- text-align:center;
- color:#aebbd0;
- margin-top:20px;
- font-size:13px;
+.feature .emoji{font-size:35px}
+.feature h3{font-size:16px;margin-top:12px}
+.feature p{font-size:12px;color:#c9b8d9;margin-top:8px}
+.founder{
+margin:10px 16px 35px;padding:28px 18px;
+border:1px solid #9b36e9;border-radius:20px;
+background:linear-gradient(145deg,#21003d,#10001d);
+text-align:center;
 }
+.avatar{
+width:105px;height:105px;margin:0 auto 15px;
+border-radius:50%;border:3px solid #d35aff;
+background:linear-gradient(135deg,#7a00ff,#e000ff);
+display:flex;align-items:center;justify-content:center;
+font-size:40px;
+}
+.founder h2{color:#d98aff;margin-bottom:9px}
+.founder p{color:#ddd;line-height:1.7}
 footer{
- text-align:center;
- padding:20px;
- color:#8d9bb0;
+text-align:center;padding:25px 12px;
+color:#bda4d2;font-size:13px;
+border-top:1px solid #48205d;
 }
 </style>
 </head>
-
 <body>
 
-<header>🎙️ VIMO AI</header>
+<header>
+<div class="logo">VIMO <span>AI</span></div>
+<p>Create Anything With AI</p>
+</header>
 
-<div class="container">
+<section class="hero">
+<div class="tag">✦ Welcome to VIMO AI</div>
+<h1>Create Anything<br>With <span>AI</span></h1>
+<p>Turn your ideas into amazing videos, images, music and voice experiences.</p>
+<a class="btn" href="#tools">Explore AI Tools ✨</a>
+</section>
 
-<h2>Text To Speech</h2>
-
-<label>Select Language / भाषा छान्नुहोस्</label>
-<select id="language" onchange="loadVoices()">
-<option value="ne-NP">🇳🇵 Nepali</option>
-<option value="hi-IN">🇮🇳 Hindi</option>
-<option value="en-US">🇬🇧 English</option>
-</select>
-
-<label>Select Voice Gender</label>
-<select id="gender" onchange="loadVoices()">
-<option value="female">👩 Female Voice</option>
-<option value="male">👨 Male Voice</option>
-</select>
-
-<label>Select Voice</label>
-<select id="voice"></select>
-
-<label>Enter Your Text</label>
-<textarea id="text" placeholder="यहाँ आफ्नो Text लेख्नुहोस्..."></textarea>
-
-<div id="count" class="info">0 characters</div>
-
-<div class="buttons">
-<button class="green" onclick="speakText()">▶ Speak</button>
-<button class="blue" onclick="pauseText()">⏸ Pause</button>
-<button class="green" onclick="resumeText()">▶ Resume</button>
-<button class="red" onclick="stopText()">⏹ Stop</button>
-<button class="blue" onclick="clearText()">🗑 Clear</button>
+<section class="section" id="tools">
+<h2>🚀 AI Creation Studio</h2>
+<div class="features">
+<div class="feature">
+<div class="emoji">🎬</div>
+<h3>Text to Video</h3>
+<p>Turn text ideas into videos</p>
 </div>
-
-<div class="info" id="status">
-VIMO AI Ready ❤️
+<div class="feature">
+<div class="emoji">🖼️</div>
+<h3>Photo to Video</h3>
+<p>Bring your photos to life</p>
 </div>
-
+<div class="feature">
+<div class="emoji">🎙️</div>
+<h3>AI Voice</h3>
+<p>Explore AI voice creation</p>
 </div>
+<div class="feature">
+<div class="emoji">🎵</div>
+<h3>AI Song</h3>
+<p>Create music with AI</p>
+</div>
+<div class="feature">
+<div class="emoji">✂️</div>
+<h3>Video Editor</h3>
+<p>Edit your creative videos</p>
+</div>
+<div class="feature">
+<div class="emoji">✨</div>
+<h3>AI Creativity</h3>
+<p>Discover new possibilities</p>
+</div>
+</div>
+</section>
 
-<footer>Made with ❤️ VIMO AI</footer>
+<section class="founder">
+<div class="avatar">👨‍💻</div>
+<h2>MANISH THAQURI</h2>
+<p>Founder & Creator of VIMO AI</p>
+<p>Building a creative future with Artificial Intelligence.</p>
+</section>
 
-<script>
-const synth = window.speechSynthesis;
-let availableVoices = [];
-
-function loadVoices(){
- availableVoices = synth.getVoices();
-
- const lang = document.getElementById("language").value;
- const gender = document.getElementById("gender").value;
- const select = document.getElementById("voice");
-
- select.innerHTML = "";
-
- let matching = availableVoices.filter(v =>
- v.lang.toLowerCase().startsWith(lang.substring(0,2).toLowerCase())
- );
-
- let genderVoices = matching.filter(v => {
-  const name = v.name.toLowerCase();
-  if(gender === "female")
-   return /female|woman|zira|samantha|karen|susan|google हिन्दी|heera/.test(name);
-  return /male|man|david|mark|daniel|alex|ravi/.test(name);
- });
-
- let choices = genderVoices.length ? genderVoices : matching;
-
- choices.forEach(v => {
-  const option = document.createElement("option");
-  option.value = availableVoices.indexOf(v);
-  option.textContent = v.name + " (" + v.lang + ")";
-  select.appendChild(option);
- });
-
- if(!choices.length){
-  const option = document.createElement("option");
-  option.textContent = "No voice available for this language";
-  select.appendChild(option);
- }
-
-}
-
-if(synth.onvoiceschanged !== undefined){
- synth.onvoiceschanged = loadVoices;
-}
-loadVoices();
-setTimeout(loadVoices,1000);
-
-function speakText(){
- stopText();
-
- const text = document.getElementById("text").value.trim();
- if(!text){
-  document.getElementById("status").textContent="Please enter text!";
-  return;
- }
-
- const lang = document.getElementById("language").value;
- const selected = document.getElementById("voice").value;
-
- // Split long text into smaller speech sections.
- const chunks = text.match(/[\s\S]{1,180}?(?:\s|$)/g) || [text];
-
- let index = 0;
-
- function next(){
-  if(index >= chunks.length){
-   document.getElementById("status").textContent="Finished ❤️";
-   return;
-  }
-
-  const speech = new SpeechSynthesisUtterance(chunks[index]);
-  speech.lang = lang;
-  speech.rate = 1;
-  speech.pitch = 1;
-
-  const voice = availableVoices[Number(selected)];
-  if(voice) speech.voice = voice;
-
-  speech.onend = () => {
-   index++;
-   next();
-  };
-
-  speech.onerror = () => {
-   document.getElementById("status").textContent="Voice error. Try another voice.";
-  };
-
-  synth.speak(speech);
- }
-
- document.getElementById("status").textContent="Speaking...";
- next();
-}
-
-function pauseText(){
- if(synth.speaking) synth.pause();
-}
-
-function resumeText(){
- if(synth.paused) synth.resume();
-}
-
-function stopText(){
- synth.cancel();
-}
-
-function clearText(){
- stopText();
- document.getElementById("text").value="";
- updateCount();
- document.getElementById("status").textContent="Text cleared";
-}
-
-function updateCount(){
- const n=document.getElementById("text").value.length;
- document.getElementById("count").textContent=n+" characters";
-}
-
-document.getElementById("text").addEventListener("input",updateCount);
-</script>
+<footer>
+<p>VIMO AI © 2026</p>
+<p>Create Anything With AI</p>
+<p>Privacy Policy | Terms | Help</p>
+</footer>
 
 </body>
 </html>
