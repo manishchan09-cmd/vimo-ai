@@ -1,193 +1,65 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080014">
 <title>VIMO AI PRO - Create Anything With AI</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-font-family:Arial,sans-serif;
-background:#080014;
-color:white;
-}
-header{
-padding:22px 16px;
-text-align:center;
-background:#120024;
-border-bottom:1px solid #8b20ff;
-}
-.logo{
-font-size:34px;
-font-weight:bold;
-color:#d58aff;
-}
-.logo span{color:white}
-.hero{
-text-align:center;
-padding:55px 20px 35px;
-background:radial-gradient(circle at top,#5000a0,#100020 65%,#080014);
-}
-.hero h1{
-font-size:36px;
-margin-bottom:15px;
-}
-.hero h1 span{color:#d45bff}
-.hero p{
-color:#ddd;
-font-size:16px;
-line-height:1.6;
-}
-.tag{
-display:inline-block;
-color:#e7baff;
-border:1px solid #a12bff;
-border-radius:30px;
-padding:9px 16px;
-margin-bottom:20px;
-}
-.btn{
-display:block;
-width:100%;
-max-width:340px;
-margin:22px auto;
-padding:16px;
-border:0;
-border-radius:35px;
-background:linear-gradient(90deg,#6500ff,#d000ff);
-color:white;
-font-size:17px;
-font-weight:bold;
-text-decoration:none;
-}
-.section{
-padding:35px 16px;
-text-align:center;
-}
-.section h2{
-font-size:25px;
-margin-bottom:22px;
-}
-.features{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:14px;
-max-width:600px;
-margin:auto;
-}
-.feature{
-background:#18052c;
-border:1px solid #7623ad;
-border-radius:17px;
-padding:22px 10px;
-transition:.3s;
-}
-.feature:hover{
-transform:translateY(-5px);
-border-color:#d000ff;
-}
-.feature .emoji{font-size:35px}
-.feature h3{
-font-size:16px;
-margin-top:12px;
-}
-.feature p{
-font-size:12px;
-color:#c9b8d9;
-margin-top:8px;
-}
-footer{
-text-align:center;
-padding:25px 12px;
-color:#bda4d2;
-font-size:13px;
-border-top:1px solid #48205d;
-line-height:2;
-}
-@media(max-width:350px){
-.features{grid-template-columns:1fr}
-}
+body{font-family:Arial,sans-serif;background:#080014;color:white;line-height:1.5}
+header{text-align:center;padding:20px 16px;background:#120024;border-bottom:1px solid #8b20ff}
+.logo{font-size:34px;font-weight:bold;color:#d58aff}.logo span{color:white}
+header p{color:#eee}
+.hero{text-align:center;padding:50px 20px 38px;background:radial-gradient(circle at top,#5000a0,#100020 65%,#080014)}
+.tag{display:inline-block;color:#e7baff;border:1px solid #a12bff;border-radius:30px;padding:9px 16px;margin-bottom:20px}
+.hero h1{font-size:clamp(34px,8vw,48px);line-height:1.15;margin-bottom:15px}.hero h1 span{color:#d45bff}
+.hero p{color:#ddd;font-size:16px;line-height:1.6;max-width:620px;margin:auto}
+.btn{display:block;width:100%;max-width:340px;margin:24px auto 0;padding:16px;border-radius:35px;background:linear-gradient(90deg,#6500ff,#d000ff);color:white;font-size:17px;font-weight:bold;text-decoration:none}
+.founder{text-align:center;padding:36px 18px 42px;background:linear-gradient(180deg,#0d0019,#160027 55%,#080014)}
+.founder-wrap{max-width:760px;margin:auto;padding:20px;border:1px solid #7623ad;border-radius:24px;background:linear-gradient(145deg,#1b0630,#0d0018);box-shadow:0 0 28px #9700ff30}
+.founder-photo{display:block;width:100%;max-width:460px;max-height:560px;object-fit:contain;border-radius:18px;margin:0 auto 22px;border:1px solid #8d31d1}
+.founder h2{font-size:clamp(25px,6vw,34px);margin-bottom:5px}.role{color:#d58aff;font-weight:bold;font-size:17px}
+.bio{color:#d7c9e4;margin:12px auto 18px;max-width:520px}
+.skills{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}.skills span{border:1px solid #7623ad;border-radius:30px;padding:7px 12px;color:#ead8ff;background:#21083a;font-size:13px}
+.section{text-align:center;padding:35px 16px}.section h2{font-size:25px;margin-bottom:22px}
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:600px;margin:auto}
+.feature{background:#18052c;border:1px solid #7623ad;border-radius:17px;padding:22px 10px;transition:.3s}
+.feature:hover{transform:translateY(-4px);border-color:#d000ff}.emoji{font-size:35px}
+.feature h3{font-size:16px;margin-top:12px}.feature p{font-size:12px;color:#c9b8d9;margin-top:8px}
+footer{text-align:center;padding:25px 12px;color:#bda4d2;font-size:13px;border-top:1px solid #48205d;line-height:2}
+@media(max-width:350px){.features{grid-template-columns:1fr}.founder-wrap{padding:14px}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">VIMO <span>AI PRO</span></div>
-<p>Create Anything With AI</p>
-</header>
-
+<header><div class="logo">VIMO <span>AI PRO</span></div><p>Create Anything With AI</p></header>
 <section class="hero">
 <div class="tag">✦ Welcome to VIMO AI PRO</div>
 <h1>Create Anything<br>With <span>AI</span></h1>
 <p>Turn your ideas into amazing videos, images, music and voice experiences.</p>
 <a class="btn" href="#tools">Explore AI Tools ✨</a>
 </section>
-
-<section class="section" id="tools">
-<h2>🚀 AI Creation Studio</h2>
-
-<div class="features">
-
-<div class="feature">
-<div class="emoji">🎬</div>
-<h3>Text to Video</h3>
-<p>Turn text ideas into videos</p>
-</div>
-
-<div class="feature">
-<div class="emoji">🖼️</div>
-<h3>Photo to Video</h3>
-<p>Bring your photos to life</p>
-</div>
-
-<div class="feature">
-<div class="emoji">🎙️</div>
-<h3>AI Voice</h3>
-<p>Explore AI voice creation</p>
-</div>
-
-<div class="feature">
-<div class="emoji">🎵</div>
-<h3>AI Song</h3>
-<p>Create music with AI</p>
-</div>
-
-<div class="feature">
-<div class="emoji">✂️</div>
-<h3>Video Editor</h3>
-<p>Edit your creative videos</p>
-</div>
-
-<div class="feature">
-<div class="emoji">✨</div>
-<h3>AI Creativity</h3>
-<p>Discover new possibilities</p>
-</div>
-
+<section class="founder" id="founder">
+<div class="founder-wrap">
+<img class="founder-photo" src="file_0000000024f88211967e17f9bdb4b882.png" alt="VIMO AI PRO founder portrait">
+<h2>MANISH THAQUIRI</h2>
+<p class="role">Founder &amp; Creator of VIMO AI PRO</p>
+<p class="bio">Dream Big. Create More. Building creative experiences with AI.</p>
+<div class="skills"><span>AI Developer</span><span>Web Developer</span><span>Tech Creator</span></div>
 </div>
 </section>
-
-<footer>
-<p>VIMO AI PRO © 2026</p>
-<p>Create Anything With AI</p>
-<p>Made with ❤️ for Creators</p>
-</footer>
-
+<section class="section" id="tools">
+<h2>🚀 AI Creation Studio</h2>
+<div class="features">
+<div class="feature"><div class="emoji">🎬</div><h3>Text to Video</h3><p>Turn text ideas into videos</p></div>
+<div class="feature"><div class="emoji">🖼️</div><h3>Photo to Video</h3><p>Bring your photos to life</p></div>
+<div class="feature"><div class="emoji">🎙️</div><h3>AI Voice</h3><p>Explore AI voice creation</p></div>
+<div class="feature"><div class="emoji">🎵</div><h3>AI Song</h3><p>Create music with AI</p></div>
+<div class="feature"><div class="emoji">✂️</div><h3>Video Editor</h3><p>Edit your creative videos</p></div>
+<div class="feature"><div class="emoji">✨</div><h3>AI Creativity</h3><p>Discover new possibilities</p></div>
+</div>
+</section>
+<footer><p>VIMO AI PRO © 2026</p><p>Create Anything With AI</p><p>Made with ❤️ for Creators</p></footer>
 </body>
 </html>
-<img src="vimo-banner.png"
-     alt="VIMO AI Founder"
-     style="width:100%;height:auto;display:block;">
-<img
-src="file_0000000024f88211967e17f9bdb4b882.png"
-alt="VIMO AI Founder"
-style="width:100%;max-width:500px;border-radius:20px;display:block;margin:20px auto;"
-><div style="text-align:center; padding:20px;">
-  <img
-    src="file_0000000024f88211967e17f9bdb4b882.png"
-    alt="VIMO AI Founder"
-    style="width:100%; max-width:700px; border-radius:20px;"
-  >
-</div>
