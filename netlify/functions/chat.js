@@ -17,6 +17,10 @@ exports.handler = async (event) => {
       };
     }
 
+    if (!process.env.OPENAI_API_KEY) {
+      throw new Error("OpenAI API key is missing");
+    }
+
     const response = await fetch(
       "https://api.openai.com/v1/responses",
       {
@@ -26,8 +30,8 @@ exports.handler = async (event) => {
           "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`
         },
         body: JSON.stringify({
-          model: "gpt-6-luna",
-          instructions: "You are VIMO AI, a friendly and helpful AI assistant.",
+          model: "gpt-6.2-astra",
+          instructions: "You are VIMO AI, a friendly and helpful AI assistant. Reply clearly and help users.",
           input: message
         })
       }
@@ -58,8 +62,7 @@ exports.handler = async (event) => {
   } catch (error) {
     return {
       statusCode: 500,
-      body: JSON.stringify({ error: "Server error" })
+      body: JSON.stringify({ error: error.message || "Server error" })
     };
   }
 };
-
