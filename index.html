@@ -1,91 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090711">
-<meta name="description" content="VIMO AI PRO — your creative intelligence workspace.">
-<title>VIMO AI PRO — Create Beyond Limits</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIMO AI PRO — Creation Studio</title>
 <style>
-:root{--bg:#090711;--panel:#151126;--purple:#9b5cff;--violet:#713dff;--pink:#e15cff;--text:#f7f4ff;--muted:#aaa4bf;--line:rgba(183,151,255,.18);--glow:0 0 38px rgba(137,77,255,.25)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#241044 0%,#090711 48%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
-.nav{position:sticky;top:0;z-index:10;background:#090711df;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.navinner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;letter-spacing:.08em}.brand span{color:#bd8bff}.logo{display:inline-grid;place-items:center;width:35px;height:35px;margin-right:8px;border-radius:12px;background:linear-gradient(135deg,#b56aff,#632cff);box-shadow:0 0 24px #914bff66}.links{display:flex;gap:22px;color:var(--muted);font-size:14px}.links a:hover{color:white}.navright{display:flex;gap:10px;align-items:center}
-.btn{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(110deg,#a45dff,#743cff);color:white;font-weight:750;cursor:pointer;box-shadow:0 8px 28px #783bff38}.btn.ghost{background:#171426;border:1px solid var(--line);box-shadow:none}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}select,input,textarea{background:#0c0a15;color:white;border:1px solid var(--line);border-radius:10px;padding:11px}
-.hero{text-align:center;padding:72px 0 62px}.eyebrow,.tag{display:inline-block;border:1px solid #a36cff55;border-radius:30px;padding:8px 13px;color:#d5baff;background:#a15cff12;font-size:12px;font-weight:750;letter-spacing:.1em}.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.03;letter-spacing:-.055em;margin:22px auto 16px}.gradient{background:linear-gradient(90deg,#fff,#c99cff,#8d62ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:660px;margin:0 auto 25px;color:var(--muted);font-size:17px;line-height:1.7}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.founder{max-width:760px;margin:42px auto 0;padding:25px;border:1px solid #9b5cff66;border-radius:25px;background:linear-gradient(145deg,#1b1030,#090711);box-shadow:var(--glow)}.founder img{display:block;width:min(100%,420px);max-height:480px;object-fit:cover;aspect-ratio:4/4.5;margin:auto;border-radius:22px;border:2px solid #a45dff;box-shadow:0 0 30px #8b3dff66}.founder h2{font-size:28px;margin:20px 0 7px}.founder h3{color:#c78aff;margin:0 0 8px}.founder p{color:var(--muted);margin:0}
-.section{padding:58px 0}.sectionhead{text-align:center;margin-bottom:28px}.kicker{color:#b98aff;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.section h2{font-size:clamp(29px,4vw,42px);margin:9px 0}.sectionhead p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature,.panel,.pricecard{background:linear-gradient(145deg,#171329,#100e1b);border:1px solid var(--line);border-radius:18px;padding:22px}.feature h3{margin:10px 0 8px}.feature p,.muted{color:var(--muted);font-size:14px;line-height:1.65;margin:0}.ficon{font-size:24px}
-.panel{max-width:850px;margin:auto}.messages{height:210px;overflow:auto;background:#0b0913;border:1px solid var(--line);border-radius:13px;padding:14px}.msg{max-width:85%;padding:11px 13px;border-radius:12px;margin:8px 0;font-size:13px;line-height:1.5;white-space:pre-wrap}.bot{background:#1a1530}.user{background:#7440d9;margin-left:auto}.formrow{display:flex;gap:10px;margin-top:12px}.formrow input{flex:1;min-width:0}
-.studio{max-width:900px;margin:auto}.tabs,.toolrow{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.stage{width:100%;aspect-ratio:16/9;background:#21113b;border:1px solid #7650a0;border-radius:14px;overflow:hidden}.stage canvas{width:100%;height:100%;display:block}.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}.controls label{display:grid;gap:6px;color:#d9c9ef;font-size:13px}.controls textarea{min-height:65px;grid-column:1/-1}.voicebox{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.voicebox input{flex:1;min-width:180px}.pricing{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:760px;margin:auto}.pricecard.pro{border-color:#9e64ff;box-shadow:var(--glow)}.price{font-size:34px;font-weight:850;margin:12px 0}.pricecard ul{color:#c2b9d3;line-height:2;font-size:14px}.cta{text-align:center;padding:40px 20px;border:1px solid #9e64ff55;border-radius:22px;background:radial-gradient(ellipse at top,#44206b55,transparent 70%),#120f20}.cta p{color:var(--muted)}footer{border-top:1px solid var(--line);padding:25px 0;color:#827b95;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:760px){.links{display:none}.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:55px 0 45px}.pricing{grid-template-columns:1fr}}
-@media(max-width:500px){.grid,.controls{grid-template-columns:1fr}.formrow{flex-direction:column}.formrow .btn{width:100%}.founder{padding:15px}.founder img{max-height:390px}}
-</style>
-</head>
-<body>
-<header class="nav"><div class="wrap navinner"><a class="brand" href="#"><span class="logo">✦</span>VIMO <span>AI PRO</span></a><nav class="links"><a href="#features">Features</a><a href="#chat">AI Chat</a><a href="#cartoon">Cartoon Studio</a><a href="#plans">Plans</a></nav><div class="navright"><select id="language" aria-label="Language"><option>English</option><option>नेपाली</option><option>हिन्दी</option></select></div></div></header>
-<main>
-<section class="hero wrap"><div class="eyebrow">✦ YOUR CREATIVE AI WORKSPACE</div><h1>Create beyond<br><span class="gradient">what's possible.</span></h1><p>One smart workspace for ideas, conversations, and creativity. Built for curious minds everywhere.</p><div class="actions"><a class="btn" href="#chat">Start creating →</a><a class="btn ghost" href="#features">Explore features</a></div>
-<div class="founder"><img src="owner.jpg" alt="VIMO AI PRO founder photo"><h2>FOUNDER &amp; CREATOR</h2><h3>VIMO AI PRO</h3><p>Building ideas into reality.</p></div>
+:root{--bg:#090710;--panel:#141020;--panel2:#1b142b;--line:#302343;--text:#f7f2ff;--muted:#a99bbd;--purple:#9b5cff;--pink:#d45cff;--green:#5ee0ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#30134c 0,transparent 42%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif}
+button,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:20px;letter-spacing:.4px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#a65cff,#5222a4);display:grid;place-items:center;box-shadow:0 0 28px #9b5cff55;font-size:22px}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:30px;color:var(--muted);font-size:12px}
+.hero{margin:28px 0 22px}.eyebrow{color:#c49aff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:10px 0}.grad{background:linear-gradient(90deg,#fff,#bd8cff,#f18cff);background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:680px;line-height:1.65}
+.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.panel{background:linear-gradient(160deg,#191226,#100d19);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 60px #0004}.panel h2{font-size:17px;margin:0 0 16px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}.tab{border:1px solid var(--line);background:#100c19;color:var(--muted);border-radius:12px;padding:12px 6px;font-weight:700}.tab.active{color:white;border-color:#9b5cff;background:linear-gradient(135deg,#42206b,#241438);box-shadow:inset 0 0 20px #9b5cff22}
+label{display:block;color:#d9cde8;font-size:12px;font-weight:700;margin:15px 0 8px}textarea,select,input[type=text]{width:100%;background:#0c0913;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;outline:none}textarea{min-height:125px;resize:vertical;line-height:1.5}textarea:focus,select:focus{border-color:var(--purple)}.hint{font-size:11px;color:var(--muted);margin-top:7px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.upload{border:1px dashed #70518e;border-radius:13px;padding:14px;color:var(--muted);text-align:center;background:#100b18}.upload input{max-width:100%;margin-top:8px;font-size:12px}.primary{width:100%;margin-top:17px;padding:15px;border:0;border-radius:13px;color:white;font-weight:850;background:linear-gradient(100deg,#7c3aed,#bd4dff);box-shadow:0 8px 25px #8e40db44}.primary:active{transform:scale(.99)}
+.preview{min-height:360px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at 50% 35%,#392052,#130d20 60%,#0b0811);display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;overflow:hidden}.preview .symbol{font-size:52px;filter:drop-shadow(0 0 22px #bb76ff88)}.preview p{color:var(--muted);line-height:1.5}.status{color:#e4c9ff;font-size:12px;margin-top:12px}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.feature{border:1px solid var(--line);background:#130e1d;border-radius:14px;padding:15px}.feature b{display:block;margin:8px 0 4px}.feature span{font-size:12px;color:var(--muted)}.foot{color:#786b89;font-size:11px;text-align:center;margin:24px 0 8px}.hidden{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}.app{padding:15px}.preview{min-height:240px}}
+</style></head>
+<body><main class="app">
+<header class="top"><div class="brand"><div class="logo">✦</div><div>VIMO AI <span style="color:#c38aff">PRO</span></div></div><div class="pill">✦ CREATION STUDIO · DEMO</div></header>
+<section class="hero"><div class="eyebrow">Your imagination, powered by AI</div><h1>Create anything with <span class="grad">VIMO AI PRO</span></h1><p>Generate videos, 2D & 3D cartoon images, stories and voiceovers in one creative workspace.</p></section>
+<div class="layout">
+<section class="panel"><h2>✦ Create new project</h2>
+<div class="tabs"><button class="tab active" data-mode="video">🎬 Video</button><button class="tab" data-mode="image">🖼 Image</button><button class="tab" data-mode="voice">🎙 Voice</button></div>
+<label id="promptLabel">Describe your video</label><textarea id="prompt" placeholder="A cute 3D cartoon boy walking through a magical village at sunset, cinematic camera movement..."></textarea><div class="hint" id="promptHint">Tip: Describe the character, location, action, camera movement and visual style.</div>
+<div id="uploadWrap"><label>Reference image (optional)</label><div class="upload">＋ Upload an image<input type="file" id="file" accept="image/*"></div></div>
+<div class="grid2" id="videoOptions"><div><label>Video style</label><select id="style"><option>3D Cartoon</option><option>2D Cartoon</option><option>Realistic Cinematic</option><option>Anime</option><option>Fantasy Animation</option></select></div><div><label>Duration</label><select id="duration"><option>8 seconds</option><option>6 seconds</option><option>4 seconds</option><option>15 seconds (multi-scene)</option></select></div></div>
+<div class="grid2" id="imageOptions"><div><label>Image style</label><select id="imageStyle"><option>3D Cartoon</option><option>2D Cartoon</option><option>Anime</option><option>Realistic</option><option>Storybook Illustration</option></select></div><div><label>Aspect ratio</label><select><option>9:16 Portrait</option><option>16:9 Landscape</option><option>1:1 Square</option></select></div></div>
+<div class="grid2" id="voiceOptions" class="hidden"><div><label>Voice type</label><select id="voiceType"><option>Male</option><option>Female</option></select></div><div><label>Language</label><select id="language"><option>Nepali</option><option>Hindi</option><option>English</option></select></div></div>
+<div id="voiceExtra" class="hidden"><label>Speaking style</label><select><option>Storytelling</option><option>Emotional</option><option>News presenter</option><option>Friendly</option></select></div>
+<button class="primary" id="generate">✦ Generate with VIMO AI</button><div class="hint">Demo interface only — connect an AI provider API to generate real media.</div>
 </section>
-<section class="section wrap" id="features"><div class="sectionhead"><div class="kicker">One platform, many possibilities</div><h2>Tools for your imagination</h2><p>Everything in one focused workspace.</p></div><div class="grid">
-<div class="feature"><div class="ficon">✦</div><h3>AI Chat</h3><p>Brainstorm, learn, write, translate, and solve problems with an intelligent assistant.</p></div>
-<div class="feature"><div class="ficon">▧</div><h3>AI Image Studio</h3><p>Prepare image prompts and connect an image-generation API for real creation.</p></div>
-<div class="feature"><div class="ficon">▷</div><h3>AI Video Studio</h3><p>Plan scenes and video ideas. Video generation requires a connected service.</p></div>
-<div class="feature"><div class="ficon">◖</div><h3>AI Voice</h3><p>Use your browser's available text-to-speech voices.</p></div>
-<div class="feature"><div class="ficon">文</div><h3>Three languages</h3><p>English, नेपाली, and हिन्दी interface greetings.</p></div>
-<div class="feature"><div class="ficon">⌘</div><h3>One workspace</h3><p>Responsive layout for desktop, tablet, and mobile.</p></div>
-</div></section>
-<section class="section wrap" id="chat"><div class="sectionhead"><div class="kicker">A little preview</div><h2>Say hello to VIMO</h2><p>This is a front-end demo; real AI answers need a secure backend/API.</p></div><div class="panel"><div class="messages" id="messages"><div class="msg bot" id="welcome">Namaste! 👋 I'm VIMO AI PRO. Ask me something.</div></div><form class="formrow" id="chatForm"><input id="prompt" placeholder="Message VIMO..." autocomplete="off" required><button class="btn">Send ↑</button></form></div></section>
-<section class="section wrap" id="cartoon"><div class="sectionhead"><div class="kicker">Create your own characters</div><h2>2D Cartoon Studio</h2><p>Make a simple browser-based cartoon scene and save it as PNG.</p></div><div class="panel studio"><div class="stage"><canvas id="cartoonCanvas" width="960" height="540"></canvas></div><div class="controls"><label>Character<select id="character"><option value="boy">Cartoon boy</option><option value="girl">Cartoon girl</option><option value="robot">Friendly robot</option></select></label><label>Background<select id="background"><option value="purple">Purple dream</option><option value="sunset">Sunset</option><option value="sky">Blue sky</option><option value="forest">Green forest</option></select></label><label style="grid-column:1/-1">Caption<textarea id="caption">Namaste! Welcome to VIMO AI PRO!</textarea></label></div><div class="toolrow"><button class="btn" type="button" id="updateCartoon">Update cartoon</button><button class="btn ghost" type="button" id="saveCartoon">Save PNG ↓</button></div><p class="muted">This is a simple 2D cartoon creator, not an AI text-to-video generator. A true 3D model maker needs a 3D library or generation service.</p></div></section>
-<section class="section wrap" id="voice"><div class="sectionhead"><div class="kicker">Speak your words</div><h2>AI Voice Preview</h2><p>Uses voices installed in your browser/device; voice availability varies.</p></div><div class="panel voicebox"><input id="voiceText" value="Namaste! Welcome to VIMO AI PRO." aria-label="Text to speak"><select id="voiceSelect" aria-label="Choose voice"><option value="">Default voice</option></select><button class="btn" id="speak">▶ Speak</button><button class="btn ghost" id="stopSpeak">Stop</button></div></section>
-<section class="section wrap" id="plans"><div class="sectionhead"><div class="kicker">Simple starting point</div><h2>Choose your journey</h2><p>Plan information is a design preview, not active billing.</p></div><div class="pricing"><div class="pricecard"><span class="tag">GET STARTED</span><h3>Free</h3><div class="price">$0 <small>/ forever</small></div><ul><li>Explore the VIMO workspace</li><li>Try demo chat</li><li>Use browser voice preview</li></ul><button class="btn ghost" onclick="document.querySelector('#chat').scrollIntoView()">Try free</button></div><div class="pricecard pro"><span class="tag">FOR CREATORS</span><h3>Pro</h3><div class="price">Coming soon</div><ul><li>AI chat and creative tools</li><li>Image, video, and voice integrations</li><li>Account and subscription features</li></ul><button class="btn" onclick="alert('Pro subscriptions are not active yet.')">Coming soon</button></div></div></section>
-<section class="section wrap"><div class="cta"><div class="kicker">Your next idea starts here</div><h2>Make something extraordinary.</h2><p>Welcome to the next chapter of VIMO.</p><a class="btn" href="#chat">Try the demo →</a></div></section>
+<aside class="panel"><h2>◉ Preview workspace</h2><div class="preview" id="preview"><div><div class="symbol">✧</div><h3>Your creation appears here</h3><p>Choose Video, Image or Voice, enter a prompt and try the demo.</p></div></div><div class="status" id="status">● Ready for your idea</div></aside>
+</div>
+<section class="features">
+<div class="feature">🎞️ <b>AI Video</b><span>Text-to-video · Image-to-video</span></div><div class="feature">🎨 <b>AI Images</b><span>2D · 3D · Anime · HD</span></div><div class="feature">🎤 <b>AI Voice</b><span>Male · Female · Languages</span></div><div class="feature">✂️ <b>AI Editor</b><span>Scenes · Music · Subtitles</span></div>
+</section>
+<div class="foot">VIMO AI PRO · First UI prototype · Secure server-side API connection required for real generation</div>
 </main>
-<footer><div class="wrap foot"><div class="brand">✦ VIMO <span>AI PRO</span></div><div>© <span id="year"></span> VIMO AI PRO. Built for what comes next.</div><div>Privacy · Terms · Contact</div></div></footer>
 <script>
-const $=s=>document.querySelector(s);
-$('#year').textContent=new Date().getFullYear();
-const greetings={English:"Namaste! 👋 I'm VIMO AI PRO. Ask me something.",नेपाली:"नमस्ते! 👋 म VIMO AI PRO हुँ। मलाई प्रश्न सोध्नुहोस्।",हिन्दी:"नमस्ते! 👋 मैं VIMO AI PRO हूँ। मुझसे सवाल पूछें।"};
-$('#language').addEventListener('change',e=>$('#welcome').textContent=greetings[e.target.value]);
-$('#chatForm').addEventListener('submit',e=>{e.preventDefault();const value=$('#prompt').value.trim();if(!value)return;const area=$('#messages');const u=document.createElement('div');u.className='msg user';u.textContent=value;area.appendChild(u);$('#prompt').value='';const b=document.createElement('div');b.className='msg bot';b.textContent='Thanks for trying VIMO! This is a front-end preview. Connect a secure AI backend/API to activate real AI replies.';area.appendChild(b);area.scrollTop=area.scrollHeight;});
-const canvas=$('#cartoonCanvas'),ctx=canvas.getContext('2d');
-function draw(){const bg={purple:['#241044','#7845bb'],sunset:['#ff9966','#ff5e62'],sky:['#70d6ff','#48bfe3'],forest:['#1b4332','#40916c']}[$('#background').value];const g=ctx.createLinearGradient(0,0,960,540);g.addColorStop(0,bg[0]);g.addColorStop(1,bg[1]);ctx.fillStyle=g;ctx.fillRect(0,0,960,540);
-ctx.fillStyle='#ffffff22';for(let i=0;i<18;i++){ctx.beginPath();ctx.arc((i*137)%960,(i*83)%420,3+(i%4)*2,0,Math.PI*2);ctx.fill();}
-const type=$('#character').value;ctx.save();ctx.translate(480,245);
-if(type==='robot'){ctx.fillStyle='#b9c9ff';ctx.beginPath();ctx.roundRect(-95,-100,190,170,35);ctx.fill();ctx.fillStyle='#28204b';ctx.fillRect(-58,-55,32,30);ctx.fillRect(26,-55,32,30);ctx.strokeStyle='#28204b';ctx.lineWidth=8;ctx.beginPath();ctx.arc(0,5,30,0,Math.PI);ctx.stroke();ctx.fillStyle='#9b5cff';ctx.fillRect(-70,80,140,100);}
-else{ctx.fillStyle=type==='girl'?'#4a214f':'#292044';ctx.beginPath();ctx.arc(0,-25,105,Math.PI,0);ctx.fill();ctx.fillStyle=type==='girl'?'#ffccad':'#dca77e';ctx.beginPath();ctx.arc(0,0,85,0,Math.PI*2);ctx.fill();ctx.fillStyle='#24152e';ctx.beginPath();ctx.arc(-30,-10,8,0,Math.PI*2);ctx.arc(30,-10,8,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#8d3f55';ctx.lineWidth=7;ctx.beginPath();ctx.arc(0,20,28,0,Math.PI);ctx.stroke();ctx.fillStyle=type==='girl'?'#d94b9b':'#2874b9';ctx.beginPath();ctx.roundRect(-100,85,200,145,35);ctx.fill();}
-ctx.restore();ctx.fillStyle='white';ctx.font='bold 30px Arial';ctx.textAlign='center';ctx.fillText($('#caption').value.slice(0,65),480,490);}
-$('#updateCartoon').addEventListener('click',draw);$('#saveCartoon').addEventListener('click',()=>{const a=document.createElement('a');a.download='vimo-cartoon.png';a.href=canvas.toDataURL('image/png');a.click();});draw();
-function loadVoices(){const voices=speechSynthesis.getVoices();const select=$('#voiceSelect');select.innerHTML='<option value="">Default voice</option>';voices.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';select.appendChild(o);});}
-if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;$('#speak').onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#voiceText').value);const v=speechSynthesis.getVoices()[$('#voiceSelect').value];if(v)u.voice=v;speechSynthesis.speak(u);};$('#stopSpeak').onclick=()=>speechSynthesis.cancel();}else{$('#speak').disabled=true;$('#stopSpeak').disabled=true;}
-</script>
-</body>
-</html>
-<!-- VIMO AI FOUNDER PHOTO -->
-<section class="founder-home">
-  <img src="founder.jpg" alt="VIMO AI Founder">
-  <h2>MANISH THAQUIRI</h2>
-  <p>Founder & Creator of VIMO AI</p>
-</section>
-
-<style>
-.founder-home {
-  text-align: center;
-  padding: 30px 15px;
-  background: #090711;
-  color: white;
-}
-
-.founder-home img {
-  width: 145px;
-  height: 145px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid #a855f7;
-  box-shadow: 0 0 25px #a855f7;
-}
-
-.founder-home h2 {
-  color: #c084fc;
-  margin-bottom: 5px;
-}
-</style>
+let mode='video';
+const $=id=>document.getElementById(id);
+function setMode(m){mode=m;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+$('promptLabel').textContent=m==='video'?'Describe your video':m==='image'?'Describe your image':'Write text for voice generation';
+$('prompt').placeholder=m==='video'?'A cinematic 3D cartoon story...':m==='image'?'A beautiful 2D or 3D cartoon character...':'Paste your Nepali, Hindi or English story here...';
+$('promptHint').textContent=m==='voice'?'Write the exact words you want the voice to speak.':m==='image'?'Describe subject, background, lighting and art style.':'Tip: Describe the character, location, action, camera movement and visual style.';
+$('uploadWrap').classList.toggle('hidden',m==='voice');$('videoOptions').classList.toggle('hidden',m!=='video');$('imageOptions').classList.toggle('hidden',m!=='image');$('voiceOptions').classList.toggle('hidden',m!=='voice');$('voiceExtra').classList.toggle('hidden',m!=='voice');
+$('status').textContent='● '+m.charAt(0).toUpperCase()+m.slice(1)+' mode selected';}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$('generate').addEventListener('click',()=>{let p=$('prompt').value.trim();if(!p){$('status').textContent='Please enter a prompt first.';$('prompt').focus();return}
+$('status').textContent='Demo request prepared — provider API not connected.';
+$('preview').innerHTML='<div><div class="symbol">'+(mode==='video'?'🎬':mode==='image'?'🖼️':'🎙️')+'</div><h3>'+mode.toUpperCase()+' PROMPT READY</h3><p style="max-width:320px;word-break:break-word">'+p.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</p><div class="pill">API CONNECTION REQUIRED</div></div>';
+if(mode==='voice' && 'speechSynthesis' in window){let u=new SpeechSynthesisUtterance(p);u.lang=$('language').value==='Nepali'?'ne-NP':$('language').value==='Hindi'?'hi-IN':'en-US';u.rate=1;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);$('status').textContent='Browser voice preview playing. For natural AI voice, connect a TTS API.';}
+});
+$('file').addEventListener('change',e=>{let f=e.target.files[0];if(f){$('status').textContent='Reference image selected: '+f.name;}});
+</script></body></html>
